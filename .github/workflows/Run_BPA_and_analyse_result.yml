@@ -39,20 +39,22 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
         
       - name: Checkout main branch scripts
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
         with:
           ref: main
           path: main_branch_scripts
 
 
       - name: Install Tabular Editor
+        # Extract with PowerShell's Expand-Archive: the TE zip uses Windows-style (\) path
+        # separators, which makes Git-for-Windows' unzip exit with code 1 (warning) and fail the step.
         run: |
-          curl -L ${{ needs.Get_Latest_TabularEditor2_Download_Link.outputs.download_url }} -o TabularEditor.zip
-          mkdir -p TabularEditor
-          unzip TabularEditor.zip -d TabularEditor
+          curl --fail -L ${{ needs.Get_Latest_TabularEditor2_Download_Link.outputs.download_url }} -o TabularEditor.zip
+          $ProgressPreference = 'SilentlyContinue'
+          Expand-Archive -Path TabularEditor.zip -DestinationPath TabularEditor -Force
 
       - name: Set prefix variable (CET timezone)
         run: |
