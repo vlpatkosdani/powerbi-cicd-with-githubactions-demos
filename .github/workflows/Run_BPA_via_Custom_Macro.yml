@@ -31,13 +31,15 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
         
       - name: Install Tabular Editor
+        # Extract with PowerShell's Expand-Archive: the TE zip uses Windows-style (\) path
+        # separators, which makes Git-for-Windows' unzip exit with code 1 (warning) and fail the step.
         run: |
-          curl -L ${{ needs.Get_Latest_TabularEditor2_Download_Link.outputs.download_url }} -o TabularEditor.zip
-          mkdir -p TabularEditor
-          unzip TabularEditor.zip -d TabularEditor
+          curl --fail -L ${{ needs.Get_Latest_TabularEditor2_Download_Link.outputs.download_url }} -o TabularEditor.zip
+          $ProgressPreference = 'SilentlyContinue'
+          Expand-Archive -Path TabularEditor.zip -DestinationPath TabularEditor -Force
       - name: Run BPA Test Script
         run: |
           .\TabularEditor\TabularEditor.exe ".\Contoso 10k.SemanticModel\definition\database.tmdl" -S ".\Custom_TA_Macro_for_BPA.csx"
