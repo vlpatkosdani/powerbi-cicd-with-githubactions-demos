@@ -1,8 +1,13 @@
 name: Get URL and Install Tabular Editor 2.x and Run the BPA
 
-# Trigger this workflow manually via GitHub Actions UI
+# Triggers:
+#  - manually via the GitHub Actions UI
+#  - automatically when a PR targeting this scenario branch is opened, reopened or updated
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - basic-scenario-1-default-bpa-ruleset
 
 jobs:
   # First job: Retrieve the latest download URL for Tabular Editor 2.x
