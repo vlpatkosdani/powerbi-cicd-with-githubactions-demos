@@ -14,7 +14,7 @@ jobs:
       tmdl_path: ${{ steps.find.outputs.tmdl_path }}
     steps:
       - name: Checkout PR branch (default behavior)
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
 
           
       - name: Find latest modified .tmdl file
