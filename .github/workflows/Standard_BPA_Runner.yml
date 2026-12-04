@@ -58,13 +58,16 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3  # Ensures source code is available
+        uses: actions/checkout@v5  # Ensures source code is available
 
       - name: Install Tabular Editor
-        # Download the Tabular Editor zip using the URL from the previous job
+        # Download the Tabular Editor zip using the URL from the previous job.
+        # Extract with PowerShell's Expand-Archive: the TE zip uses Windows-style (\) path
+        # separators, which makes Git-for-Windows' unzip exit with code 1 (warning) and fail the step.
         run: |
-          curl -L ${{ needs.Get_download_URL_for_Tabular_Editor.outputs.download_url }} -o TabularEditor.zip
-          unzip TabularEditor.zip
+          curl --fail -L ${{ needs.Get_download_URL_for_Tabular_Editor.outputs.download_url }} -o TabularEditor.zip
+          $ProgressPreference = 'SilentlyContinue'
+          Expand-Archive -Path TabularEditor.zip -DestinationPath . -Force
                  
       - name: Run Tabular Editor and the BPA against your semantic model
        # Execute the BPA using command-line arguments
