@@ -19,7 +19,7 @@ table Sales
 
 		changedProperty = FormatString
 
-	measure 'Margin %' = DIVIDE ( [Margin], [Sales Amount] )
+	measure 'Margin %' = [Margin] / [Sales Amount] // DIVIDE ( [Margin], [Sales Amount] )
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 78f2291d-1076-4202-b7bc-8d5dcd28f612
 
